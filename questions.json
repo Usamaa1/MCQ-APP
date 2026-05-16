@@ -1,0 +1,1202 @@
+[
+  {
+    "id": 1,
+    "category": "AI",
+    "question": "What does AI stand for?",
+    "options": [
+      "Automated Intelligence",
+      "Artificial Intelligence",
+      "Augmented Interface",
+      "Algorithmic Integration"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 2,
+    "category": "AI",
+    "question": "Which of the following is a classic example of a supervised learning problem?",
+    "options": [
+      "Clustering customers",
+      "Spam email detection",
+      "Finding patterns in unlabeled data",
+      "Dimensionality reduction"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 3,
+    "category": "AI",
+    "question": "What is the Turing Test designed to evaluate?",
+    "options": [
+      "Processing speed of a computer",
+      "A machine's ability to exhibit intelligent behavior indistinguishable from a human",
+      "The storage capacity of an AI system",
+      "The accuracy of machine learning models"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 4,
+    "category": "AI",
+    "question": "Which search algorithm is commonly used in game-playing AI like chess?",
+    "options": [
+      "Breadth-First Search",
+      "Dijkstra's Algorithm",
+      "Minimax Algorithm",
+      "A* Search"
+    ],
+    "correct": 2
+  },
+  {
+    "id": 5,
+    "category": "AI",
+    "question": "What is 'expert system' in AI?",
+    "options": [
+      "A system designed by experts",
+      "A program that mimics decision-making of a human expert",
+      "A cloud-based AI platform",
+      "A deep learning model"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 6,
+    "category": "AI",
+    "question": "Which of the following is NOT a branch of AI?",
+    "options": [
+      "Natural Language Processing",
+      "Computer Vision",
+      "Blockchain",
+      "Robotics"
+    ],
+    "correct": 2
+  },
+  {
+    "id": 7,
+    "category": "AI",
+    "question": "What does NLP stand for in AI?",
+    "options": [
+      "Neural Learning Protocol",
+      "Natural Language Processing",
+      "Network Logic Processing",
+      "Numerical Language Parsing"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 8,
+    "category": "AI",
+    "question": "A* search algorithm is used to find:",
+    "options": [
+      "The shortest path",
+      "The longest path",
+      "Random paths",
+      "All possible paths"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 9,
+    "category": "AI",
+    "question": "Which company developed the AI assistant called GPT?",
+    "options": [
+      "Google",
+      "Microsoft",
+      "OpenAI",
+      "Meta"
+    ],
+    "correct": 2
+  },
+  {
+    "id": 10,
+    "category": "AI",
+    "question": "What is 'hallucination' in the context of large language models?",
+    "options": [
+      "When AI generates images",
+      "When AI produces false or nonsensical information confidently",
+      "When AI processes audio data",
+      "When AI forgets previous context"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 11,
+    "category": "ML",
+    "question": "What is overfitting in machine learning?",
+    "options": [
+      "Model performs well on training data but poorly on new data",
+      "Model performs well on all data",
+      "Model fails to learn from training data",
+      "Model has too few parameters"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 12,
+    "category": "ML",
+    "question": "Which algorithm is used for classification and regression tasks?",
+    "options": [
+      "K-Means",
+      "Decision Tree",
+      "PCA",
+      "DBSCAN"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 13,
+    "category": "ML",
+    "question": "What does 'gradient descent' do in ML?",
+    "options": [
+      "Increases model complexity",
+      "Minimizes the loss function",
+      "Maximizes accuracy directly",
+      "Splits the dataset"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 14,
+    "category": "ML",
+    "question": "In machine learning, what is the purpose of a validation set?",
+    "options": [
+      "Train the model",
+      "Test the final model",
+      "Tune hyperparameters and prevent overfitting",
+      "Increase data size"
+    ],
+    "correct": 2
+  },
+  {
+    "id": 15,
+    "category": "ML",
+    "question": "Which of the following is an unsupervised learning algorithm?",
+    "options": [
+      "Linear Regression",
+      "K-Means Clustering",
+      "Support Vector Machine",
+      "Logistic Regression"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 16,
+    "category": "ML",
+    "question": "What is the main purpose of dropout in neural networks?",
+    "options": [
+      "Speed up computation",
+      "Prevent overfitting",
+      "Increase model size",
+      "Add noise to data"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 17,
+    "category": "ML",
+    "question": "What does 'epoch' mean in deep learning training?",
+    "options": [
+      "One forward pass through a single batch",
+      "One complete pass through the entire training dataset",
+      "The learning rate value",
+      "The model architecture"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 18,
+    "category": "ML",
+    "question": "Which activation function is commonly used in output layers for binary classification?",
+    "options": [
+      "ReLU",
+      "Tanh",
+      "Sigmoid",
+      "Softmax"
+    ],
+    "correct": 2
+  },
+  {
+    "id": 19,
+    "category": "ML",
+    "question": "What is the 'bias-variance tradeoff'?",
+    "options": [
+      "Tradeoff between model speed and accuracy",
+      "Tradeoff between underfitting (high bias) and overfitting (high variance)",
+      "Tradeoff between training and test data size",
+      "Tradeoff between batch size and epochs"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 20,
+    "category": "ML",
+    "question": "Which library is most commonly used for machine learning in Python?",
+    "options": [
+      "NumPy",
+      "Pandas",
+      "Scikit-learn",
+      "Matplotlib"
+    ],
+    "correct": 2
+  },
+  {
+    "id": 21,
+    "category": "ML",
+    "question": "What is precision in a classification model?",
+    "options": [
+      "TP / (TP + FN)",
+      "TP / (TP + FP)",
+      "TN / (TN + FP)",
+      "(TP + TN) / Total"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 22,
+    "category": "ML",
+    "question": "Which of the following is a boosting algorithm?",
+    "options": [
+      "Random Forest",
+      "K-Nearest Neighbors",
+      "XGBoost",
+      "DBSCAN"
+    ],
+    "correct": 2
+  },
+  {
+    "id": 23,
+    "category": "ML",
+    "question": "What does PCA stand for?",
+    "options": [
+      "Principal Component Analysis",
+      "Predictive Classification Algorithm",
+      "Partial Correlation Analysis",
+      "Polynomial Component Adjustment"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 24,
+    "category": "ML",
+    "question": "What is the purpose of regularization in machine learning?",
+    "options": [
+      "Speed up training",
+      "Prevent overfitting by penalizing complexity",
+      "Increase model accuracy on training data",
+      "Reduce dataset size"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 25,
+    "category": "ML",
+    "question": "In reinforcement learning, what is a 'reward'?",
+    "options": [
+      "A type of neural network layer",
+      "Feedback signal that guides the agent's learning",
+      "The training dataset",
+      "The model's output layer"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 26,
+    "category": "Python",
+    "question": "What is the output of: print(type([]))?",
+    "options": [
+      "<class 'tuple'>",
+      "<class 'list'>",
+      "<class 'dict'>",
+      "<class 'set'>"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 27,
+    "category": "Python",
+    "question": "Which keyword is used to define a function in Python?",
+    "options": [
+      "function",
+      "def",
+      "fun",
+      "define"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 28,
+    "category": "Python",
+    "question": "What does 'len([1,2,3,4])' return?",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "Error"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 29,
+    "category": "Python",
+    "question": "Which of the following is used to handle exceptions in Python?",
+    "options": [
+      "try/except",
+      "if/else",
+      "for/while",
+      "import/export"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 30,
+    "category": "Python",
+    "question": "What is a lambda function in Python?",
+    "options": [
+      "A named function with multiple lines",
+      "A small anonymous function",
+      "A recursive function",
+      "A class method"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 31,
+    "category": "Python",
+    "question": "What is the output of: print(2 ** 3)?",
+    "options": [
+      "6",
+      "8",
+      "9",
+      "5"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 32,
+    "category": "Python",
+    "question": "Which data structure in Python is immutable?",
+    "options": [
+      "List",
+      "Dictionary",
+      "Tuple",
+      "Set"
+    ],
+    "correct": 2
+  },
+  {
+    "id": 33,
+    "category": "Python",
+    "question": "How do you create a virtual environment in Python?",
+    "options": [
+      "python make venv",
+      "python -m venv myenv",
+      "pip create env",
+      "virtualenv create myenv"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 34,
+    "category": "Python",
+    "question": "What is the correct way to open a file in Python?",
+    "options": [
+      "open('file.txt', mode='r')",
+      "file.open('file.txt')",
+      "File('file.txt', 'r')",
+      "open.file('file.txt')"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 35,
+    "category": "Python",
+    "question": "What does the 'self' parameter in a Python class method refer to?",
+    "options": [
+      "The class itself",
+      "The current instance of the class",
+      "A static variable",
+      "The parent class"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 36,
+    "category": "Python",
+    "question": "What is the output of: print('Hello'[1])?",
+    "options": [
+      "H",
+      "e",
+      "l",
+      "He"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 37,
+    "category": "Python",
+    "question": "Which module is used for regular expressions in Python?",
+    "options": [
+      "regex",
+      "re",
+      "regexp",
+      "string"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 38,
+    "category": "Python",
+    "question": "What is a Python decorator?",
+    "options": [
+      "A comment style",
+      "A function that modifies another function",
+      "A type of loop",
+      "A data structure"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 39,
+    "category": "Python",
+    "question": "What does 'pip' stand for?",
+    "options": [
+      "Python Install Package",
+      "Pip Installs Packages",
+      "Python Index Protocol",
+      "Package Installer for Python"
+    ],
+    "correct": 3
+  },
+  {
+    "id": 40,
+    "category": "Python",
+    "question": "Which of the following is a mutable data type in Python?",
+    "options": [
+      "int",
+      "str",
+      "tuple",
+      "list"
+    ],
+    "correct": 3
+  },
+  {
+    "id": 41,
+    "category": "Python",
+    "question": "What is the output of: print(bool(0))?",
+    "options": [
+      "True",
+      "False",
+      "0",
+      "Error"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 42,
+    "category": "Python",
+    "question": "What does the 'range(5)' function return?",
+    "options": [
+      "[1,2,3,4,5]",
+      "[0,1,2,3,4]",
+      "[0,1,2,3,4,5]",
+      "(0,4)"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 43,
+    "category": "Python",
+    "question": "What is a Python generator?",
+    "options": [
+      "A class with multiple methods",
+      "A function that yields values one at a time",
+      "A module for random numbers",
+      "A type of list comprehension"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 44,
+    "category": "Python",
+    "question": "What is 'None' in Python?",
+    "options": [
+      "An empty string",
+      "A null/absence value",
+      "Zero",
+      "False"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 45,
+    "category": "Python",
+    "question": "How are multi-line comments typically written in Python?",
+    "options": [
+      "// comment",
+      "/* comment */",
+      "# comment",
+      "Triple quotes \"\"\" comment \"\"\""
+    ],
+    "correct": 3
+  },
+  {
+    "id": 46,
+    "category": "Python",
+    "question": "What is the output of: print(list(set([1,1,2,3,3])))?",
+    "options": [
+      "[1,1,2,3,3]",
+      "[1,2,3]",
+      "{1,2,3}",
+      "Error"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 47,
+    "category": "Python",
+    "question": "Which method is used to add an element to a list?",
+    "options": [
+      "add()",
+      "insert()",
+      "append()",
+      "push()"
+    ],
+    "correct": 2
+  },
+  {
+    "id": 48,
+    "category": "Python",
+    "question": "What is 'duck typing' in Python?",
+    "options": [
+      "A testing methodology",
+      "If it walks and quacks like a duck, it's a duck — type is inferred by behavior",
+      "A type annotation system",
+      "A debugging technique"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 49,
+    "category": "Python",
+    "question": "What is the output of: print(10 // 3)?",
+    "options": [
+      "3.33",
+      "3",
+      "4",
+      "Error"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 50,
+    "category": "Python",
+    "question": "Which built-in Python function sorts a list in place?",
+    "options": [
+      "sorted()",
+      "sort()",
+      "order()",
+      "arrange()"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 51,
+    "category": "JavaScript",
+    "question": "What does 'typeof null' return in JavaScript?",
+    "options": [
+      "'null'",
+      "'object'",
+      "'undefined'",
+      "'boolean'"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 52,
+    "category": "JavaScript",
+    "question": "Which keyword declares a block-scoped variable in JavaScript?",
+    "options": [
+      "var",
+      "let",
+      "const",
+      "Both let and const"
+    ],
+    "correct": 3
+  },
+  {
+    "id": 53,
+    "category": "JavaScript",
+    "question": "What is the output of: console.log(0.1 + 0.2 === 0.3)?",
+    "options": [
+      "true",
+      "false",
+      "undefined",
+      "Error"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 54,
+    "category": "JavaScript",
+    "question": "What is a closure in JavaScript?",
+    "options": [
+      "A loop that closes itself",
+      "A function that retains access to its outer scope variables",
+      "A method to close browser windows",
+      "A type of promise"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 55,
+    "category": "JavaScript",
+    "question": "What does 'async/await' do in JavaScript?",
+    "options": [
+      "Adds delays to code",
+      "Simplifies working with Promises/asynchronous code",
+      "Blocks the main thread",
+      "Creates synchronous code"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 56,
+    "category": "JavaScript",
+    "question": "What is the event loop in JavaScript?",
+    "options": [
+      "A for loop for DOM events",
+      "A mechanism that allows JavaScript to perform non-blocking operations",
+      "A method to handle errors",
+      "A CSS animation loop"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 57,
+    "category": "JavaScript",
+    "question": "What does '===' mean in JavaScript?",
+    "options": [
+      "Assignment",
+      "Loose equality",
+      "Strict equality (value and type)",
+      "Not equal"
+    ],
+    "correct": 2
+  },
+  {
+    "id": 58,
+    "category": "JavaScript",
+    "question": "Which array method creates a new array with elements that pass a test?",
+    "options": [
+      "map()",
+      "forEach()",
+      "filter()",
+      "reduce()"
+    ],
+    "correct": 2
+  },
+  {
+    "id": 59,
+    "category": "JavaScript",
+    "question": "What is the DOM?",
+    "options": [
+      "Data Object Model",
+      "Document Object Model",
+      "Dynamic Object Management",
+      "Display Output Model"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 60,
+    "category": "JavaScript",
+    "question": "What does 'JSON.stringify()' do?",
+    "options": [
+      "Parses a JSON string",
+      "Converts a JavaScript object to a JSON string",
+      "Validates JSON data",
+      "Creates a JSON file"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 61,
+    "category": "JavaScript",
+    "question": "What is 'hoisting' in JavaScript?",
+    "options": [
+      "Moving elements to top of webpage",
+      "Variable and function declarations being moved to the top of their scope",
+      "A CSS layout technique",
+      "Async function execution"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 62,
+    "category": "JavaScript",
+    "question": "Which of the following is NOT a JavaScript data type?",
+    "options": [
+      "Symbol",
+      "BigInt",
+      "Float",
+      "Boolean"
+    ],
+    "correct": 2
+  },
+  {
+    "id": 63,
+    "category": "JavaScript",
+    "question": "What is a Promise in JavaScript?",
+    "options": [
+      "A guarantee of code correctness",
+      "An object representing the eventual completion or failure of an async operation",
+      "A type of loop",
+      "A module system"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 64,
+    "category": "JavaScript",
+    "question": "What does 'Array.prototype.map()' return?",
+    "options": [
+      "The original array modified",
+      "A new array with results of calling a function on every element",
+      "undefined",
+      "A single value"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 65,
+    "category": "JavaScript",
+    "question": "What is the output of: console.log(typeof undefined)?",
+    "options": [
+      "'null'",
+      "'object'",
+      "'undefined'",
+      "'string'"
+    ],
+    "correct": 2
+  },
+  {
+    "id": 66,
+    "category": "JavaScript",
+    "question": "What is 'this' in JavaScript?",
+    "options": [
+      "Always refers to the global object",
+      "Refers to the object that is calling the function",
+      "Always refers to the function itself",
+      "A reserved keyword with no value"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 67,
+    "category": "JavaScript",
+    "question": "Which method is used to add an element to the end of an array?",
+    "options": [
+      "push()",
+      "append()",
+      "add()",
+      "insert()"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 68,
+    "category": "JavaScript",
+    "question": "What is an IIFE in JavaScript?",
+    "options": [
+      "Immediately Invoked Function Expression",
+      "Internal Interface Function Element",
+      "Indexed Iteration For Each",
+      "Inline If-Else Expression"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 69,
+    "category": "JavaScript",
+    "question": "What does the 'spread operator' (...) do in JavaScript?",
+    "options": [
+      "Multiplies array elements",
+      "Expands an iterable into individual elements",
+      "Creates a new function",
+      "Merges two classes"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 70,
+    "category": "JavaScript",
+    "question": "Which method converts a string to an integer?",
+    "options": [
+      "toInt()",
+      "Number()",
+      "parseInt()",
+      "stringToInt()"
+    ],
+    "correct": 2
+  },
+  {
+    "id": 71,
+    "category": "AI",
+    "question": "What is 'transfer learning' in AI?",
+    "options": [
+      "Sending data between servers",
+      "Using knowledge from one trained model for a different but related problem",
+      "Transferring weights to CPU",
+      "A type of data augmentation"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 72,
+    "category": "AI",
+    "question": "What is a 'neural network'?",
+    "options": [
+      "A computer network for AI labs",
+      "A system of algorithms modeled after the human brain",
+      "A type of database",
+      "A programming language"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 73,
+    "category": "AI",
+    "question": "What is 'computer vision'?",
+    "options": [
+      "Programming visual interfaces",
+      "A field of AI that enables computers to interpret visual data",
+      "Display technology for computers",
+      "A graphics rendering library"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 74,
+    "category": "AI",
+    "question": "What does 'RAG' stand for in modern AI systems?",
+    "options": [
+      "Retrieval Augmented Generation",
+      "Random Access Generator",
+      "Recurrent Algorithm Graph",
+      "Reduced Attention Grid"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 75,
+    "category": "AI",
+    "question": "What is 'prompt engineering'?",
+    "options": [
+      "Engineering software prompts",
+      "Crafting inputs to AI models to get better outputs",
+      "Building prompt UI components",
+      "A frontend design methodology"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 76,
+    "category": "ML",
+    "question": "What is 'feature engineering'?",
+    "options": [
+      "Building software features",
+      "The process of using domain knowledge to create/transform input variables for ML models",
+      "Engineering hardware for ML",
+      "Designing ML model architecture"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 77,
+    "category": "ML",
+    "question": "What is the 'confusion matrix' used for?",
+    "options": [
+      "Evaluating clustering algorithms",
+      "Visualizing the performance of a classification model",
+      "Measuring regression error",
+      "Displaying neural network weights"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 78,
+    "category": "ML",
+    "question": "What does 'recall' measure in a classification problem?",
+    "options": [
+      "TP / (TP + FP)",
+      "TP / (TP + FN)",
+      "TN / (TN + FN)",
+      "(TP + TN) / Total"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 79,
+    "category": "ML",
+    "question": "What is the 'vanishing gradient problem'?",
+    "options": [
+      "When model weights grow too large",
+      "When gradients become very small, making early layers train very slowly",
+      "When the loss function vanishes",
+      "When validation loss disappears"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 80,
+    "category": "ML",
+    "question": "What is 'cross-validation' used for?",
+    "options": [
+      "Validating login credentials",
+      "Assessing how well a model generalizes using multiple train/test splits",
+      "Comparing two models side by side",
+      "A type of regularization"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 81,
+    "category": "Python",
+    "question": "What is the output of: print([x**2 for x in range(4)])?",
+    "options": [
+      "[1,4,9,16]",
+      "[0,1,4,9]",
+      "[0,1,2,3]",
+      "[1,2,3,4]"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 82,
+    "category": "Python",
+    "question": "Which Python library is used for data manipulation and analysis?",
+    "options": [
+      "NumPy",
+      "Matplotlib",
+      "Pandas",
+      "SciPy"
+    ],
+    "correct": 2
+  },
+  {
+    "id": 83,
+    "category": "Python",
+    "question": "What is the output of: print('abc'.upper())?",
+    "options": [
+      "abc",
+      "ABC",
+      "Abc",
+      "aBc"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 84,
+    "category": "Python",
+    "question": "What is '*args' in Python function definitions?",
+    "options": [
+      "A required argument",
+      "Allows passing a variable number of positional arguments",
+      "A keyword argument",
+      "A default argument"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 85,
+    "category": "Python",
+    "question": "Which operator is used for string concatenation in Python?",
+    "options": [
+      "&",
+      "+",
+      "*",
+      "||"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 86,
+    "category": "JavaScript",
+    "question": "What is 'localStorage' in JavaScript?",
+    "options": [
+      "A server-side storage mechanism",
+      "A browser's key-value storage that persists after session ends",
+      "Temporary session storage",
+      "A database API"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 87,
+    "category": "JavaScript",
+    "question": "What does 'debouncing' mean in JavaScript?",
+    "options": [
+      "Removing bugs from code",
+      "Delaying function execution until after a wait period following the last call",
+      "A memory management technique",
+      "A type of event listener"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 88,
+    "category": "JavaScript",
+    "question": "What is the difference between 'null' and 'undefined' in JavaScript?",
+    "options": [
+      "They are identical",
+      "null is explicitly assigned empty value; undefined means variable declared but not assigned",
+      "undefined is for objects; null for primitives",
+      "null is a keyword; undefined is not"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 89,
+    "category": "JavaScript",
+    "question": "What is 'event bubbling' in JavaScript?",
+    "options": [
+      "Creating animated bubbles",
+      "When an event propagates from child to parent elements",
+      "A networking protocol",
+      "A WebSocket feature"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 90,
+    "category": "JavaScript",
+    "question": "What does 'Object.freeze()' do in JavaScript?",
+    "options": [
+      "Pauses JavaScript execution",
+      "Prevents modification of an object's properties",
+      "Converts object to string",
+      "Clones an object"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 91,
+    "category": "AI",
+    "question": "What is a 'chatbot'?",
+    "options": [
+      "A software robot that cleans chat logs",
+      "An AI program designed to simulate conversation with users",
+      "A hardware device",
+      "A type of database"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 92,
+    "category": "AI",
+    "question": "Which of the following best describes 'deep learning'?",
+    "options": [
+      "Programming with many if-else statements",
+      "A subset of ML using multi-layered neural networks to learn representations from data",
+      "Database management deep within servers",
+      "A programming paradigm"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 93,
+    "category": "ML",
+    "question": "What is 'data augmentation' in ML?",
+    "options": [
+      "Cleaning the dataset",
+      "Artificially increasing training data by creating modified copies",
+      "Collecting more real data",
+      "Normalizing data values"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 94,
+    "category": "ML",
+    "question": "What does 'hyperparameter tuning' involve?",
+    "options": [
+      "Adjusting model weights during training",
+      "Optimizing parameters set before training (like learning rate, layers)",
+      "Cleaning the training data",
+      "Selecting the training dataset"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 95,
+    "category": "Python",
+    "question": "What is the purpose of '__init__' method in Python classes?",
+    "options": [
+      "Initializes class attributes when an object is created",
+      "Destroys the object",
+      "Imports modules",
+      "Defines static methods"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 96,
+    "category": "Python",
+    "question": "What does 'enumerate()' do in Python?",
+    "options": [
+      "Counts elements only",
+      "Returns an enumerate object with index-value pairs",
+      "Sorts the iterable",
+      "Converts list to dictionary"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 97,
+    "category": "JavaScript",
+    "question": "What is 'prototype' in JavaScript?",
+    "options": [
+      "A design mockup",
+      "An object that every JavaScript object inherits properties and methods from",
+      "A type annotation",
+      "A testing tool"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 98,
+    "category": "JavaScript",
+    "question": "What is the purpose of 'use strict' in JavaScript?",
+    "options": [
+      "Makes code run faster",
+      "Enables strict mode that catches common coding mistakes and prevents unsafe features",
+      "Imports strict mode library",
+      "Locks variable types"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 99,
+    "category": "AI",
+    "question": "What is 'overfitting' prevention technique called 'early stopping'?",
+    "options": [
+      "Stopping training when loss reaches zero",
+      "Halting training when validation performance starts to degrade",
+      "Stopping after a fixed number of epochs",
+      "Pausing training for manual review"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 100,
+    "category": "ML",
+    "question": "What is a 'Random Forest'?",
+    "options": [
+      "A single decision tree algorithm",
+      "An ensemble of multiple decision trees trained on random subsets of data",
+      "A type of neural network",
+      "A clustering algorithm"
+    ],
+    "correct": 1
+  }
+]

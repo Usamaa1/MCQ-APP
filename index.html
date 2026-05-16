@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TechQuiz Pro — AI · ML · Python · JavaScript</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #0a0a0f;
+  --surface: #111118;
+  --card: #16161f;
+  --border: #2a2a3a;
+  --accent: #6c63ff;
+  --accent2: #ff6584;
+  --accent3: #43e97b;
+  --accent4: #f9a825;
+  --text: #e8e8f0;
+  --muted: #8888a8;
+  --ai: #6c63ff;
+  --ml: #ff6584;
+  --py: #43e97b;
+  --js: #f9a825;
+  --radius: 14px;
+  --shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Syne',sans-serif}
+code,pre,input[type="text"],input[type="email"],input[type="password"]{font-family:'DM Mono',monospace}
+
+/* NOISE TEXTURE */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:0.5}
+
+/* GRID BACKGROUND */
+.grid-bg{position:fixed;inset:0;background-image:linear-gradient(rgba(108,99,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(108,99,255,0.04) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0}
+
+/* GLOW ORBS */
+.orb{position:fixed;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:0}
+.orb1{width:400px;height:400px;background:rgba(108,99,255,0.15);top:-100px;left:-100px}
+.orb2{width:300px;height:300px;background:rgba(255,101,132,0.10);bottom:100px;right:-50px}
+.orb3{width:250px;height:250px;background:rgba(67,233,123,0.08);top:50%;left:60%}
+
+.page{position:relative;z-index:1;min-height:100vh}
+.hidden{display:none!important}
+
+/* ========== LANDING / REGISTRATION PAGE ========== */
+#page-landing{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:40px 20px}
+.brand{text-align:center;margin-bottom:48px}
+.brand-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(108,99,255,0.15);border:1px solid rgba(108,99,255,0.3);border-radius:100px;padding:6px 16px;font-size:12px;color:var(--accent);letter-spacing:2px;text-transform:uppercase;margin-bottom:24px;font-family:'DM Mono',monospace}
+.brand-badge span{width:6px;height:6px;background:var(--accent);border-radius:50%;display:inline-block;animation:pulse 2s infinite}
+.brand h1{font-size:clamp(2.5rem,6vw,4.5rem);font-weight:800;line-height:1.05;letter-spacing:-2px}
+.brand h1 .line2{color:var(--accent);position:relative}
+.brand h1 .line2::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:2px}
+.brand p{margin-top:20px;font-size:1.1rem;color:var(--muted);max-width:480px;margin-left:auto;margin-right:auto;line-height:1.6}
+
+.tags{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.tag{padding:4px 14px;border-radius:100px;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;font-family:'DM Mono',monospace}
+.tag-ai{background:rgba(108,99,255,0.15);color:var(--ai);border:1px solid rgba(108,99,255,0.3)}
+.tag-ml{background:rgba(255,101,132,0.15);color:var(--ml);border:1px solid rgba(255,101,132,0.3)}
+.tag-py{background:rgba(67,233,123,0.15);color:var(--py);border:1px solid rgba(67,233,123,0.3)}
+.tag-js{background:rgba(249,168,37,0.15);color:var(--js);border:1px solid rgba(249,168,37,0.3)}
+
+.reg-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:40px;width:100%;max-width:480px;box-shadow:var(--shadow)}
+.reg-card h2{font-size:1.4rem;margin-bottom:8px}
+.reg-card p{color:var(--muted);font-size:0.9rem;margin-bottom:28px}
+
+.field{margin-bottom:20px}
+.field label{display:block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;font-family:'DM Mono',monospace}
+.field input{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 16px;color:var(--text);font-size:0.95rem;transition:border-color 0.2s,box-shadow 0.2s;outline:none;font-family:'DM Sans',sans-serif}
+.field input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(108,99,255,0.15)}
+.field input::placeholder{color:var(--muted)}
+.field input.error{border-color:var(--accent2)}
+
+.btn-primary{width:100%;padding:14px;background:var(--accent);color:#fff;border:none;border-radius:10px;font-size:1rem;font-family:'Syne',sans-serif;font-weight:700;cursor:pointer;transition:all 0.2s;letter-spacing:0.5px}
+.btn-primary:hover{background:#7c74ff;transform:translateY(-1px);box-shadow:0 8px 24px rgba(108,99,255,0.35)}
+.btn-primary:active{transform:translateY(0)}
+.btn-primary:disabled{opacity:0.5;cursor:not-allowed;transform:none}
+
+.stats-bar{display:flex;gap:24px;justify-content:center;margin-top:32px;flex-wrap:wrap}
+.stat{text-align:center}
+.stat .num{font-size:1.8rem;font-weight:800;font-family:'Syne',sans-serif;color:var(--accent)}
+.stat .lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+
+/* ========== QUIZ PAGE ========== */
+#page-quiz{padding:0;display:flex;flex-direction:column;min-height:100vh}
+.quiz-header{position:sticky;top:0;z-index:100;background:rgba(10,10,15,0.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.quiz-header-left{display:flex;align-items:center;gap:12px}
+.quiz-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;color:var(--accent)}
+.student-info-pill{background:var(--surface);border:1px solid var(--border);border-radius:100px;padding:6px 14px;font-size:13px;color:var(--muted)}
+.student-info-pill span{color:var(--text);font-weight:500}
+
+.timer{display:flex;align-items:center;gap:8px;background:rgba(249,168,37,0.1);border:1px solid rgba(249,168,37,0.25);border-radius:100px;padding:8px 16px;font-family:'DM Mono',monospace;font-size:1rem;color:var(--js)}
+.timer.warning{background:rgba(255,101,132,0.1);border-color:rgba(255,101,132,0.3);color:var(--accent2);animation:timerPulse 1s infinite}
+.timer-icon{font-size:16px}
+
+.progress-bar-wrap{width:100%;height:3px;background:var(--border);position:absolute;bottom:0;left:0}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width 0.3s ease;border-radius:2px}
+
+/* NAVIGATION PANEL */
+.quiz-body{display:flex;flex:1;gap:0}
+.nav-panel{width:280px;min-width:280px;background:var(--surface);border-right:1px solid var(--border);padding:20px 16px;overflow-y:auto;max-height:calc(100vh - 65px);position:sticky;top:65px}
+.nav-panel h3{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:12px;padding:0 4px;font-family:'DM Mono',monospace}
+.nav-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:20px}
+.nav-btn{aspect-ratio:1;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--muted);font-size:11px;font-family:'DM Mono',monospace;cursor:pointer;transition:all 0.15s;display:flex;align-items:center;justify-content:center}
+.nav-btn:hover{border-color:var(--accent);color:var(--text)}
+.nav-btn.answered{background:rgba(67,233,123,0.12);border-color:rgba(67,233,123,0.35);color:var(--py)}
+.nav-btn.current{background:var(--accent);border-color:var(--accent);color:#fff}
+.nav-btn.answered.current{background:var(--accent);border-color:var(--accent);color:#fff}
+
+.nav-legend{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.legend-item{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.legend-dot{width:10px;height:10px;border-radius:3px}
+.legend-dot.unanswered{background:var(--card);border:1px solid var(--border)}
+.legend-dot.answered{background:rgba(67,233,123,0.4)}
+.legend-dot.current{background:var(--accent)}
+
+.cat-filter{display:flex;flex-direction:column;gap:4px;margin-top:16px}
+.cat-filter h3{margin-bottom:8px}
+.cat-chip{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-radius:8px;cursor:pointer;border:1px solid transparent;font-size:13px;transition:all 0.15s}
+.cat-chip:hover{background:var(--card)}
+.cat-chip.active-ai{background:rgba(108,99,255,0.12);border-color:rgba(108,99,255,0.3);color:var(--ai)}
+.cat-chip.active-ml{background:rgba(255,101,132,0.12);border-color:rgba(255,101,132,0.3);color:var(--ml)}
+.cat-chip.active-py{background:rgba(67,233,123,0.12);border-color:rgba(67,233,123,0.3);color:var(--py)}
+.cat-chip.active-js{background:rgba(249,168,37,0.12);border-color:rgba(249,168,37,0.3);color:var(--js)}
+.cat-count{font-family:'DM Mono',monospace;font-size:11px}
+
+/* QUESTION AREA */
+.q-area{flex:1;padding:32px;overflow-y:auto;max-height:calc(100vh - 65px)}
+.q-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:32px;max-width:720px;margin:0 auto 24px;animation:fadeSlide 0.2s ease}
+.q-meta{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.q-num{font-family:'DM Mono',monospace;font-size:12px;color:var(--muted)}
+.q-cat{font-size:11px;padding:3px 10px;border-radius:100px;font-weight:600;letter-spacing:0.5px;text-transform:uppercase;font-family:'DM Mono',monospace}
+.q-cat-AI{background:rgba(108,99,255,0.15);color:var(--ai);border:1px solid rgba(108,99,255,0.25)}
+.q-cat-ML{background:rgba(255,101,132,0.15);color:var(--ml);border:1px solid rgba(255,101,132,0.25)}
+.q-cat-Python{background:rgba(67,233,123,0.15);color:var(--py);border:1px solid rgba(67,233,123,0.25)}
+.q-cat-JavaScript{background:rgba(249,168,37,0.15);color:var(--js);border:1px solid rgba(249,168,37,0.25)}
+.q-text{font-size:1.15rem;font-weight:500;line-height:1.55;margin-bottom:24px;color:var(--text)}
+.options{display:flex;flex-direction:column;gap:10px}
+.option{display:flex;align-items:center;gap:14px;padding:14px 18px;border:1px solid var(--border);border-radius:10px;cursor:pointer;transition:all 0.15s;background:var(--surface)}
+.option:hover{border-color:var(--accent);background:rgba(108,99,255,0.05)}
+.option.selected{border-color:var(--accent);background:rgba(108,99,255,0.12)}
+.option-letter{width:28px;height:28px;border-radius:8px;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;font-family:'DM Mono',monospace;color:var(--muted);flex-shrink:0;transition:all 0.15s}
+.option.selected .option-letter{background:var(--accent);color:#fff}
+.option-text{font-size:0.95rem;line-height:1.4}
+
+/* QUIZ NAV FOOTER */
+.q-footer{display:flex;align-items:center;justify-content:space-between;max-width:720px;margin:0 auto;padding-bottom:32px}
+.btn-nav{padding:10px 20px;border-radius:10px;font-family:'Syne',sans-serif;font-weight:700;font-size:0.9rem;cursor:pointer;transition:all 0.2s;border:1px solid var(--border);background:var(--surface);color:var(--text)}
+.btn-nav:hover:not(:disabled){border-color:var(--accent);color:var(--accent);background:rgba(108,99,255,0.08)}
+.btn-nav:disabled{opacity:0.3;cursor:not-allowed}
+.btn-submit{padding:12px 28px;background:var(--accent2);color:#fff;border:none;border-radius:10px;font-family:'Syne',sans-serif;font-weight:700;font-size:0.95rem;cursor:pointer;transition:all 0.2s}
+.btn-submit:hover{background:#ff7a9a;transform:translateY(-1px);box-shadow:0 8px 24px rgba(255,101,132,0.35)}
+.answered-count{font-size:13px;color:var(--muted);font-family:'DM Mono',monospace}
+
+/* ========== RESULTS PAGE ========== */
+#page-results{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:100vh;padding:40px 20px}
+.result-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:40px;width:100%;max-width:640px;box-shadow:var(--shadow)}
+.result-header{text-align:center;margin-bottom:36px}
+.result-icon{font-size:4rem;margin-bottom:16px;display:block}
+.result-header h2{font-size:2rem;margin-bottom:8px}
+.result-header p{color:var(--muted)}
+
+.score-ring{width:160px;height:160px;margin:0 auto 32px;position:relative}
+.score-ring svg{transform:rotate(-90deg)}
+.score-ring-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.score-ring-pct{font-size:2rem;font-weight:800;font-family:'Syne',sans-serif;color:var(--text)}
+.score-ring-label{font-size:12px;color:var(--muted);font-family:'DM Mono',monospace}
+
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px}
+.result-stat{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 20px;text-align:center}
+.result-stat .val{font-size:1.8rem;font-weight:800;font-family:'Syne',sans-serif;margin-bottom:4px}
+.result-stat .lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-family:'DM Mono',monospace}
+.val-correct{color:var(--py)}
+.val-wrong{color:var(--accent2)}
+
+.cat-breakdown{margin-bottom:28px}
+.cat-breakdown h3{font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:16px;font-family:'DM Mono',monospace}
+.cat-row{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.cat-row-label{width:80px;font-size:13px;font-weight:600}
+.cat-row-bar{flex:1;height:8px;background:var(--border);border-radius:4px;overflow:hidden}
+.cat-row-fill{height:100%;border-radius:4px;transition:width 0.8s cubic-bezier(0.4,0,0.2,1)}
+.cat-row-score{font-family:'DM Mono',monospace;font-size:12px;color:var(--muted);min-width:40px;text-align:right}
+
+.grade-badge{display:inline-block;padding:8px 24px;border-radius:100px;font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem;margin-bottom:20px}
+.grade-A{background:rgba(67,233,123,0.15);color:var(--py);border:1px solid rgba(67,233,123,0.4)}
+.grade-B{background:rgba(108,99,255,0.15);color:var(--ai);border:1px solid rgba(108,99,255,0.4)}
+.grade-C{background:rgba(249,168,37,0.15);color:var(--js);border:1px solid rgba(249,168,37,0.4)}
+.grade-F{background:rgba(255,101,132,0.15);color:var(--ml);border:1px solid rgba(255,101,132,0.4)}
+
+.save-notice{text-align:center;font-size:13px;color:var(--muted);padding:12px;background:var(--surface);border-radius:8px;border:1px solid var(--border)}
+.save-notice.success{color:var(--py);border-color:rgba(67,233,123,0.3);background:rgba(67,233,123,0.05)}
+.save-notice.error{color:var(--accent2);border-color:rgba(255,101,132,0.3)}
+
+/* ========== ADMIN PAGE ========== */
+#page-admin{padding:0;min-height:100vh}
+.admin-login{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px}
+.admin-login-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:40px;width:100%;max-width:400px}
+.admin-login-card h2{margin-bottom:6px}
+.admin-login-card p{color:var(--muted);font-size:0.9rem;margin-bottom:28px}
+
+.admin-panel{padding:24px}
+.admin-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;flex-wrap:gap}
+.admin-header h2{font-size:1.6rem}
+.admin-header-right{display:flex;align-items:center;gap:12px}
+.btn-logout{padding:8px 18px;background:transparent;border:1px solid var(--border);border-radius:8px;color:var(--muted);cursor:pointer;font-family:'DM Sans',sans-serif;font-size:13px;transition:all 0.2s}
+.btn-logout:hover{border-color:var(--accent2);color:var(--accent2)}
+
+.admin-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-bottom:28px}
+.admin-stat-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px 24px}
+.admin-stat-card .num{font-size:2rem;font-weight:800;font-family:'Syne',sans-serif;color:var(--accent);margin-bottom:4px}
+.admin-stat-card .lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-family:'DM Mono',monospace}
+
+.table-wrap{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;overflow-x:auto}
+.table-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border)}
+.table-head h3{font-size:1rem}
+.result-count{font-size:13px;color:var(--muted);font-family:'DM Mono',monospace}
+table{width:100%;border-collapse:collapse;min-width:700px}
+thead tr{background:var(--surface)}
+th{padding:12px 16px;text-align:left;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);font-weight:600;font-family:'DM Mono',monospace;border-bottom:1px solid var(--border)}
+td{padding:14px 16px;font-size:14px;border-bottom:1px solid rgba(42,42,58,0.5)}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(108,99,255,0.03)}
+.rank{font-family:'DM Mono',monospace;font-size:12px;color:var(--muted)}
+.rank-1{color:var(--js);font-weight:700}
+.rank-2{color:var(--muted)}
+.rank-3{color:var(--py)}
+.score-cell{font-weight:700;color:var(--accent);font-family:'DM Mono',monospace}
+.pct-cell{font-family:'DM Mono',monospace}
+.pct-bar{height:4px;border-radius:2px;background:var(--border);margin-top:4px;overflow:hidden}
+.pct-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.batch-pill{background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:2px 8px;font-size:11px;font-family:'DM Mono',monospace;color:var(--muted)}
+.loading-row td{text-align:center;padding:40px;color:var(--muted)}
+.spinner{display:inline-block;width:20px;height:20px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin 0.7s linear infinite;margin-right:8px;vertical-align:middle}
+
+/* ========== CONFIRM MODAL ========== */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);backdrop-filter:blur(4px);z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:36px;max-width:400px;width:100%;text-align:center;box-shadow:var(--shadow)}
+.modal h3{font-size:1.3rem;margin-bottom:12px}
+.modal p{color:var(--muted);font-size:0.95rem;margin-bottom:24px;line-height:1.5}
+.modal-btns{display:flex;gap:12px}
+.modal-btns button{flex:1;padding:12px;border-radius:10px;font-family:'Syne',sans-serif;font-weight:700;cursor:pointer;transition:all 0.2s}
+.btn-cancel{background:var(--surface);border:1px solid var(--border);color:var(--text)}
+.btn-cancel:hover{border-color:var(--accent)}
+.btn-confirm{background:var(--accent2);border:none;color:#fff}
+.btn-confirm:hover{background:#ff7a9a}
+
+/* ADMIN NAV */
+.admin-nav{background:var(--surface);border-bottom:1px solid var(--border);padding:16px 24px;display:flex;align-items:center;justify-content:space-between}
+.admin-nav-brand{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem}
+.admin-nav-brand span{color:var(--accent)}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 20px;font-size:14px;box-shadow:var(--shadow);z-index:2000;transform:translateY(100px);opacity:0;transition:all 0.3s;max-width:300px}
+.toast.show{transform:translateY(0);opacity:1}
+.toast.success{border-color:rgba(67,233,123,0.4);color:var(--py)}
+.toast.error{border-color:rgba(255,101,132,0.4);color:var(--accent2)}
+
+/* ANIMATIONS */
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+@keyframes timerPulse{0%,100%{opacity:1}50%{opacity:0.6}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .nav-panel{display:none}
+  .q-area{padding:16px}
+  .q-card{padding:20px}
+  .quiz-header{padding:12px 16px}
+  .result-grid{grid-template-columns:1fr 1fr}
+  .admin-stats{grid-template-columns:1fr 1fr}
+  .admin-panel{padding:16px}
+}
+@media(max-width:480px){
+  .result-grid{grid-template-columns:1fr 1fr}
+  .timer{font-size:0.85rem}
+  .student-info-pill{display:none}
+}
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<!-- ========== LANDING PAGE ========== -->
+<div id="page-landing" class="page">
+  <div class="brand">
+    <div class="brand-badge"><span></span> Live Exam Portal</div>
+    <h1>TechQuiz<br><span class="line2">Pro.</span></h1>
+    <p>Test your knowledge in AI, Machine Learning, Python, and JavaScript with 100 carefully crafted questions.</p>
+    <div class="tags">
+      <span class="tag tag-ai">Artificial Intelligence</span>
+      <span class="tag tag-ml">Machine Learning</span>
+      <span class="tag tag-py">Python</span>
+      <span class="tag tag-js">JavaScript</span>
+    </div>
+  </div>
+
+  <div class="reg-card">
+    <h2>Start Your Exam</h2>
+    <p>Enter your details below. No account required.</p>
+    <div class="field">
+      <label>Full Name</label>
+      <input type="text" id="inp-name" placeholder="e.g. Ali Hassan" autocomplete="off"/>
+    </div>
+    <div class="field">
+      <label>Email Address</label>
+      <input type="email" id="inp-email" placeholder="ali@example.com" autocomplete="off"/>
+    </div>
+    <div class="field">
+      <label>Student ID</label>
+      <input type="text" id="inp-sid" placeholder="e.g. STU-2024-001" autocomplete="off"/>
+    </div>
+    <div class="field">
+      <label>Batch Code</label>
+      <input type="text" id="inp-batch" placeholder="e.g. BSIT-F24" autocomplete="off"/>
+    </div>
+    <button class="btn-primary" id="btn-start" onclick="startExam()">Begin Exam →</button>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat"><div class="num">100</div><div class="lbl">Questions</div></div>
+    <div class="stat"><div class="num">4</div><div class="lbl">Subjects</div></div>
+    <div class="stat"><div class="num">90</div><div class="lbl">Min Timer</div></div>
+    <div class="stat"><div class="num">MCQ</div><div class="lbl">Format</div></div>
+  </div>
+
+  <p style="margin-top:24px;font-size:13px;color:var(--muted)">
+    Are you an instructor? <a href="#" onclick="showAdmin()" style="color:var(--accent);text-decoration:none">Admin Panel →</a>
+  </p>
+</div>
+
+<!-- ========== QUIZ PAGE ========== -->
+<div id="page-quiz" class="page hidden">
+  <div class="quiz-header">
+    <div class="quiz-header-left">
+      <div class="quiz-logo">TQ<span style="color:var(--accent2)">Pro</span></div>
+      <div class="student-info-pill">Logged in as <span id="header-name">—</span></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px">
+      <div class="timer" id="timer-display">
+        <span class="timer-icon">⏱</span>
+        <span id="timer-text">90:00</span>
+      </div>
+      <button class="btn-submit" onclick="confirmSubmit()">Submit Exam</button>
+    </div>
+    <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progress-fill" style="width:0%"></div></div>
+  </div>
+
+  <div class="quiz-body">
+    <!-- Side Nav -->
+    <div class="nav-panel">
+      <h3>Questions</h3>
+      <div class="nav-grid" id="nav-grid"></div>
+      <div class="nav-legend">
+        <div class="legend-item"><div class="legend-dot unanswered"></div>Unanswered</div>
+        <div class="legend-item"><div class="legend-dot answered"></div>Answered</div>
+        <div class="legend-item"><div class="legend-dot current"></div>Current</div>
+      </div>
+      <div class="cat-filter">
+        <h3>Filter by Subject</h3>
+        <div class="cat-chip" id="chip-all" onclick="filterCat('ALL')" style="background:rgba(108,99,255,0.1);border-color:rgba(108,99,255,0.3);color:var(--accent)">
+          <span>All Questions</span><span class="cat-count">100</span>
+        </div>
+        <div class="cat-chip" id="chip-AI" onclick="filterCat('AI')"><span>🤖 AI</span><span class="cat-count" id="cnt-AI">25</span></div>
+        <div class="cat-chip" id="chip-ML" onclick="filterCat('ML')"><span>📊 ML</span><span class="cat-count" id="cnt-ML">25</span></div>
+        <div class="cat-chip" id="chip-Python" onclick="filterCat('Python')"><span>🐍 Python</span><span class="cat-count" id="cnt-Python">25</span></div>
+        <div class="cat-chip" id="chip-JavaScript" onclick="filterCat('JavaScript')"><span>⚡ JS</span><span class="cat-count" id="cnt-JavaScript">25</span></div>
+      </div>
+    </div>
+
+    <!-- Question Area -->
+    <div class="q-area" id="q-area">
+      <!-- questions rendered here -->
+      <div style="display:flex;align-items:center;justify-content:space-between;max-width:720px;margin:0 auto 20px;padding:12px 16px;background:var(--surface);border:1px solid var(--border);border-radius:10px">
+        <span style="font-size:13px;color:var(--muted)">Showing: <span id="filter-label">All 100 Questions</span></span>
+        <span class="answered-count" id="answered-count">0 / 100 answered</span>
+      </div>
+      <div id="questions-container"></div>
+      <div class="q-footer">
+        <button class="btn-nav" id="btn-prev" onclick="navQuestion(-1)" disabled>← Previous</button>
+        <span class="answered-count" id="footer-answered">0 / 100</span>
+        <button class="btn-nav" id="btn-next" onclick="navQuestion(1)">Next →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== RESULTS PAGE ========== -->
+<div id="page-results" class="page hidden">
+  <div class="result-card">
+    <div class="result-header">
+      <span class="result-icon" id="result-icon">🎯</span>
+      <h2 id="result-title">Exam Complete!</h2>
+      <p id="result-subtitle">Here's how you performed across all subjects.</p>
+    </div>
+
+    <div style="text-align:center;margin-bottom:24px">
+      <div class="score-ring">
+        <svg width="160" height="160" viewBox="0 0 160 160">
+          <circle cx="80" cy="80" r="68" fill="none" stroke="var(--border)" stroke-width="10"/>
+          <circle cx="80" cy="80" r="68" fill="none" stroke="url(#scoreGrad)" stroke-width="10"
+            stroke-dasharray="427.3" id="score-circle" stroke-dashoffset="427.3" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="var(--accent)"/>
+              <stop offset="100%" stop-color="var(--accent2)"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="score-ring-text">
+          <span class="score-ring-pct" id="ring-pct">0%</span>
+          <span class="score-ring-label">Score</span>
+        </div>
+      </div>
+      <div id="grade-badge-wrap"></div>
+    </div>
+
+    <div class="result-grid">
+      <div class="result-stat"><div class="val val-correct" id="res-correct">0</div><div class="lbl">Correct</div></div>
+      <div class="result-stat"><div class="val val-wrong" id="res-wrong">0</div><div class="lbl">Incorrect</div></div>
+      <div class="result-stat"><div class="val" id="res-score" style="color:var(--accent)">0/100</div><div class="lbl">Total Score</div></div>
+      <div class="result-stat"><div class="val" id="res-time" style="color:var(--js)">—</div><div class="lbl">Time Taken</div></div>
+    </div>
+
+    <div class="cat-breakdown">
+      <h3>Subject Breakdown</h3>
+      <div id="cat-breakdown-rows"></div>
+    </div>
+
+    <div class="save-notice" id="save-notice">💾 Saving your results to the database...</div>
+  </div>
+</div>
+
+<!-- ========== ADMIN PAGE ========== -->
+<div id="page-admin" class="page hidden">
+  <!-- Admin Login -->
+  <div id="admin-login" class="admin-login">
+    <div class="admin-login-card">
+      <h2>Admin Access</h2>
+      <p>Enter your credentials to view student results.</p>
+      <div class="field">
+        <label>Username</label>
+        <input type="text" id="admin-user" placeholder="admin" autocomplete="off"/>
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="admin-pass" placeholder="••••••••" autocomplete="off"/>
+      </div>
+      <button class="btn-primary" onclick="adminLogin()">Login to Admin →</button>
+      <p style="margin-top:16px;font-size:13px;color:var(--muted);text-align:center">
+        <a href="#" onclick="showLanding()" style="color:var(--accent);text-decoration:none">← Back to Student Portal</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard -->
+  <div id="admin-dashboard" class="hidden">
+    <div class="admin-nav">
+      <div class="admin-nav-brand">TechQuiz <span>Admin</span></div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <span style="font-size:13px;color:var(--muted);font-family:'DM Mono',monospace">admin@system</span>
+        <button class="btn-logout" onclick="adminLogout()">Logout</button>
+      </div>
+    </div>
+    <div class="admin-panel">
+      <div class="admin-header">
+        <div>
+          <h2>Student Results</h2>
+          <p style="color:var(--muted);font-size:0.9rem;margin-top:4px">All submissions sorted by score</p>
+        </div>
+        <div class="admin-header-right">
+          <button class="btn-nav" onclick="loadAdminData()" style="font-family:'DM Sans',sans-serif">↻ Refresh</button>
+        </div>
+      </div>
+
+      <div class="admin-stats">
+        <div class="admin-stat-card"><div class="num" id="stat-total">—</div><div class="lbl">Total Students</div></div>
+        <div class="admin-stat-card"><div class="num" id="stat-avg" style="color:var(--accent2)">—</div><div class="lbl">Avg Score</div></div>
+        <div class="admin-stat-card"><div class="num" id="stat-top" style="color:var(--py)">—</div><div class="lbl">Top Score</div></div>
+        <div class="admin-stat-card"><div class="num" id="stat-pass" style="color:var(--js)">—</div><div class="lbl">Pass Rate</div></div>
+      </div>
+
+      <div class="table-wrap">
+        <div class="table-head">
+          <h3>Submissions</h3>
+          <span class="result-count" id="result-count">Loading...</span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Student ID</th>
+              <th>Batch</th>
+              <th>Score</th>
+              <th>Percentage</th>
+              <th>Submitted</th>
+            </tr>
+          </thead>
+          <tbody id="admin-table-body">
+            <tr class="loading-row"><td colspan="8"><span class="spinner"></span>Loading results...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Modal -->
+<div class="modal-overlay hidden" id="confirm-modal">
+  <div class="modal">
+    <h3>Submit Exam?</h3>
+    <p id="confirm-msg">You have answered <strong id="modal-answered">0</strong> out of 100 questions. Are you sure you want to submit?</p>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeModal()">Go Back</button>
+      <button class="btn-confirm" onclick="submitExam()">Submit Now</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Firebase SDK -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getFirestore, collection, addDoc, getDocs, orderBy, query, serverTimestamp }
+  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+// ============================================================
+// 🔥 FIREBASE CONFIGURATION
+// Replace with your own Firebase project config from:
+// https://console.firebase.google.com → Project Settings → Your apps
+// ============================================================
+const firebaseConfig = {
+  apiKey: "AIzaSyC5nd-mOkeUmYI_xyQxFEvOD_-PZv8CFU8",
+  authDomain: "mcq-sapp.firebaseapp.com",
+  projectId: "mcq-sapp",
+  storageBucket: "mcq-sapp.firebasestorage.app",
+  messagingSenderId: "893178197168",
+  appId: "1:893178197168:web:fcc9f49b5bb1cd07a03775",
+  measurementId: "G-J490JWMN9V"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+window._db = db;
+window._collection = collection;
+window._addDoc = addDoc;
+window._getDocs = getDocs;
+window._query = query;
+window._orderBy = orderBy;
+window._serverTimestamp = serverTimestamp;
+window._firebaseReady = true;
+
+console.log("✅ Firebase initialized");
+</script>
+
+<script>
+// ===================================================================
+// QUESTIONS DATA — loaded from embedded JSON
+// ===================================================================
+let QUESTIONS = [];
+let studentInfo = {};
+let answers = {};
+let currentQ = 0;
+let timerInterval = null;
+let timeLeft = 90 * 60; // 90 minutes
+let examStartTime = null;
+let activeFilter = 'ALL';
+let filteredQuestions = [];
+
+// Questions embedded directly — no fetch needed, works on file:// and any server
+const QUESTIONS_DATA = [
+  {"id":1,"category":"AI","question":"What does AI stand for?","options":["Automated Intelligence","Artificial Intelligence","Augmented Interface","Algorithmic Integration"],"correct":1},
+  {"id":2,"category":"AI","question":"Which of the following is a classic example of a supervised learning problem?","options":["Clustering customers","Spam email detection","Finding patterns in unlabeled data","Dimensionality reduction"],"correct":1},
+  {"id":3,"category":"AI","question":"What is the Turing Test designed to evaluate?","options":["Processing speed of a computer","A machine's ability to exhibit intelligent behavior indistinguishable from a human","The storage capacity of an AI system","The accuracy of machine learning models"],"correct":1},
+  {"id":4,"category":"AI","question":"Which search algorithm is commonly used in game-playing AI like chess?","options":["Breadth-First Search","Dijkstra's Algorithm","Minimax Algorithm","A* Search"],"correct":2},
+  {"id":5,"category":"AI","question":"What is an 'expert system' in AI?","options":["A system designed by experts","A program that mimics decision-making of a human expert","A cloud-based AI platform","A deep learning model"],"correct":1},
+  {"id":6,"category":"AI","question":"Which of the following is NOT a branch of AI?","options":["Natural Language Processing","Computer Vision","Blockchain","Robotics"],"correct":2},
+  {"id":7,"category":"AI","question":"What does NLP stand for in AI?","options":["Neural Learning Protocol","Natural Language Processing","Network Logic Processing","Numerical Language Parsing"],"correct":1},
+  {"id":8,"category":"AI","question":"The A* search algorithm is used to find:","options":["The shortest path","The longest path","Random paths","All possible paths"],"correct":0},
+  {"id":9,"category":"AI","question":"Which company developed the AI model called GPT?","options":["Google","Microsoft","OpenAI","Meta"],"correct":2},
+  {"id":10,"category":"AI","question":"What is 'hallucination' in the context of large language models?","options":["When AI generates images","When AI produces false or nonsensical information confidently","When AI processes audio data","When AI forgets previous context"],"correct":1},
+  {"id":11,"category":"AI","question":"What is 'transfer learning' in AI?","options":["Sending data between servers","Using knowledge from one trained model for a different but related problem","Transferring weights to CPU","A type of data augmentation"],"correct":1},
+  {"id":12,"category":"AI","question":"What is a 'neural network'?","options":["A computer network for AI labs","A system of algorithms modeled after the human brain","A type of database","A programming language"],"correct":1},
+  {"id":13,"category":"AI","question":"What is 'computer vision'?","options":["Programming visual interfaces","A field of AI that enables computers to interpret visual data","Display technology for computers","A graphics rendering library"],"correct":1},
+  {"id":14,"category":"AI","question":"What does 'RAG' stand for in modern AI systems?","options":["Retrieval Augmented Generation","Random Access Generator","Recurrent Algorithm Graph","Reduced Attention Grid"],"correct":0},
+  {"id":15,"category":"AI","question":"What is 'prompt engineering'?","options":["Engineering software prompts","Crafting inputs to AI models to get better outputs","Building prompt UI components","A frontend design methodology"],"correct":1},
+  {"id":16,"category":"AI","question":"What is a 'chatbot'?","options":["A software robot that cleans chat logs","An AI program designed to simulate conversation with users","A hardware device","A type of database"],"correct":1},
+  {"id":17,"category":"AI","question":"Which of the following best describes 'deep learning'?","options":["Programming with many if-else statements","A subset of ML using multi-layered neural networks to learn representations from data","Database management deep within servers","A programming paradigm"],"correct":1},
+  {"id":18,"category":"AI","question":"What is 'overfitting' prevention technique called 'early stopping'?","options":["Stopping training when loss reaches zero","Halting training when validation performance starts to degrade","Stopping after a fixed number of epochs","Pausing training for manual review"],"correct":1},
+  {"id":19,"category":"AI","question":"In AI, what does 'inference' mean?","options":["Training a new model","Using a trained model to make predictions on new data","Downloading model weights","Cleaning training data"],"correct":1},
+  {"id":20,"category":"AI","question":"What is 'Reinforcement Learning from Human Feedback' (RLHF)?","options":["A technique where humans manually write all training data","A method to align AI models with human preferences using reward models","A way to train robots using physical feedback","A type of supervised classification"],"correct":1},
+  {"id":21,"category":"AI","question":"What is the main goal of Generative AI?","options":["To classify existing data","To generate new content such as text, images, or audio","To compress data","To search databases faster"],"correct":1},
+  {"id":22,"category":"AI","question":"What does 'AI alignment' refer to?","options":["Aligning text in AI-generated documents","Ensuring AI systems behave according to human intentions and values","Aligning neural network layers","Hardware calibration for AI chips"],"correct":1},
+  {"id":23,"category":"AI","question":"What is a 'knowledge graph' in AI?","options":["A graph that shows model training loss","A structured representation of real-world entities and their relationships","A chart of AI research papers","A neural network visualization tool"],"correct":1},
+  {"id":24,"category":"AI","question":"Which of the following is an example of a multimodal AI model?","options":["A model that only processes text","A model that handles both text and images","A model trained on multiple languages","A model with multiple output layers"],"correct":1},
+  {"id":25,"category":"AI","question":"What is 'federated learning'?","options":["Learning from a single central dataset","Training models across multiple decentralized devices without sharing raw data","A type of ensemble method","A government-regulated AI training program"],"correct":1},
+  {"id":26,"category":"ML","question":"What is overfitting in machine learning?","options":["Model performs well on training data but poorly on new data","Model performs well on all data","Model fails to learn from training data","Model has too few parameters"],"correct":0},
+  {"id":27,"category":"ML","question":"Which algorithm is used for both classification and regression tasks?","options":["K-Means","Decision Tree","PCA","DBSCAN"],"correct":1},
+  {"id":28,"category":"ML","question":"What does 'gradient descent' do in ML?","options":["Increases model complexity","Minimizes the loss function","Maximizes accuracy directly","Splits the dataset"],"correct":1},
+  {"id":29,"category":"ML","question":"In machine learning, what is the purpose of a validation set?","options":["Train the model","Test the final model","Tune hyperparameters and prevent overfitting","Increase data size"],"correct":2},
+  {"id":30,"category":"ML","question":"Which of the following is an unsupervised learning algorithm?","options":["Linear Regression","K-Means Clustering","Support Vector Machine","Logistic Regression"],"correct":1},
+  {"id":31,"category":"ML","question":"What is the main purpose of dropout in neural networks?","options":["Speed up computation","Prevent overfitting","Increase model size","Add noise to data"],"correct":1},
+  {"id":32,"category":"ML","question":"What does 'epoch' mean in deep learning training?","options":["One forward pass through a single batch","One complete pass through the entire training dataset","The learning rate value","The model architecture"],"correct":1},
+  {"id":33,"category":"ML","question":"Which activation function is commonly used in output layers for binary classification?","options":["ReLU","Tanh","Sigmoid","Softmax"],"correct":2},
+  {"id":34,"category":"ML","question":"What is the 'bias-variance tradeoff'?","options":["Tradeoff between model speed and accuracy","Tradeoff between underfitting (high bias) and overfitting (high variance)","Tradeoff between training and test data size","Tradeoff between batch size and epochs"],"correct":1},
+  {"id":35,"category":"ML","question":"Which library is most commonly used for machine learning in Python?","options":["NumPy","Pandas","Scikit-learn","Matplotlib"],"correct":2},
+  {"id":36,"category":"ML","question":"What is precision in a classification model?","options":["TP / (TP + FN)","TP / (TP + FP)","TN / (TN + FP)","(TP + TN) / Total"],"correct":1},
+  {"id":37,"category":"ML","question":"Which of the following is a boosting algorithm?","options":["Random Forest","K-Nearest Neighbors","XGBoost","DBSCAN"],"correct":2},
+  {"id":38,"category":"ML","question":"What does PCA stand for?","options":["Principal Component Analysis","Predictive Classification Algorithm","Partial Correlation Analysis","Polynomial Component Adjustment"],"correct":0},
+  {"id":39,"category":"ML","question":"What is the purpose of regularization in machine learning?","options":["Speed up training","Prevent overfitting by penalizing complexity","Increase model accuracy on training data","Reduce dataset size"],"correct":1},
+  {"id":40,"category":"ML","question":"In reinforcement learning, what is a 'reward'?","options":["A type of neural network layer","Feedback signal that guides the agent's learning","The training dataset","The model's output layer"],"correct":1},
+  {"id":41,"category":"ML","question":"What is 'feature engineering'?","options":["Building software features","The process of using domain knowledge to create/transform input variables for ML models","Engineering hardware for ML","Designing ML model architecture"],"correct":1},
+  {"id":42,"category":"ML","question":"What is the 'confusion matrix' used for?","options":["Evaluating clustering algorithms","Visualizing the performance of a classification model","Measuring regression error","Displaying neural network weights"],"correct":1},
+  {"id":43,"category":"ML","question":"What does 'recall' measure in a classification problem?","options":["TP / (TP + FP)","TP / (TP + FN)","TN / (TN + FN)","(TP + TN) / Total"],"correct":1},
+  {"id":44,"category":"ML","question":"What is the 'vanishing gradient problem'?","options":["When model weights grow too large","When gradients become very small, making early layers train very slowly","When the loss function vanishes","When validation loss disappears"],"correct":1},
+  {"id":45,"category":"ML","question":"What is 'cross-validation' used for?","options":["Validating login credentials","Assessing how well a model generalizes using multiple train/test splits","Comparing two models side by side","A type of regularization"],"correct":1},
+  {"id":46,"category":"ML","question":"What is 'data augmentation' in ML?","options":["Cleaning the dataset","Artificially increasing training data by creating modified copies","Collecting more real data","Normalizing data values"],"correct":1},
+  {"id":47,"category":"ML","question":"What does 'hyperparameter tuning' involve?","options":["Adjusting model weights during training","Optimizing parameters set before training (like learning rate, layers)","Cleaning the training data","Selecting the training dataset"],"correct":1},
+  {"id":48,"category":"ML","question":"What is a 'Random Forest'?","options":["A single decision tree algorithm","An ensemble of multiple decision trees trained on random subsets of data","A type of neural network","A clustering algorithm"],"correct":1},
+  {"id":49,"category":"ML","question":"What is the F1 score?","options":["The arithmetic mean of precision and recall","The harmonic mean of precision and recall","The ratio of true positives to total samples","The accuracy of the model"],"correct":1},
+  {"id":50,"category":"ML","question":"Which distance metric is commonly used in K-Nearest Neighbors?","options":["Cosine distance","Manhattan distance","Euclidean distance","Hamming distance"],"correct":2},
+  {"id":51,"category":"Python","question":"What is the output of: print(type([]))?","options":["<class 'tuple'>","<class 'list'>","<class 'dict'>","<class 'set'>"],"correct":1},
+  {"id":52,"category":"Python","question":"Which keyword is used to define a function in Python?","options":["function","def","fun","define"],"correct":1},
+  {"id":53,"category":"Python","question":"What does 'len([1,2,3,4])' return?","options":["3","4","5","Error"],"correct":1},
+  {"id":54,"category":"Python","question":"Which of the following is used to handle exceptions in Python?","options":["try/except","if/else","for/while","import/export"],"correct":0},
+  {"id":55,"category":"Python","question":"What is a lambda function in Python?","options":["A named function with multiple lines","A small anonymous function","A recursive function","A class method"],"correct":1},
+  {"id":56,"category":"Python","question":"What is the output of: print(2 ** 3)?","options":["6","8","9","5"],"correct":1},
+  {"id":57,"category":"Python","question":"Which data structure in Python is immutable?","options":["List","Dictionary","Tuple","Set"],"correct":2},
+  {"id":58,"category":"Python","question":"How do you create a virtual environment in Python?","options":["python make venv","python -m venv myenv","pip create env","virtualenv create myenv"],"correct":1},
+  {"id":59,"category":"Python","question":"What does the 'self' parameter in a Python class method refer to?","options":["The class itself","The current instance of the class","A static variable","The parent class"],"correct":1},
+  {"id":60,"category":"Python","question":"What is the output of: print('Hello'[1])?","options":["H","e","l","He"],"correct":1},
+  {"id":61,"category":"Python","question":"Which module is used for regular expressions in Python?","options":["regex","re","regexp","string"],"correct":1},
+  {"id":62,"category":"Python","question":"What is a Python decorator?","options":["A comment style","A function that modifies another function","A type of loop","A data structure"],"correct":1},
+  {"id":63,"category":"Python","question":"What does 'pip' stand for?","options":["Python Install Package","Pip Installs Packages","Python Index Protocol","Package Installer for Python"],"correct":3},
+  {"id":64,"category":"Python","question":"Which of the following is a mutable data type in Python?","options":["int","str","tuple","list"],"correct":3},
+  {"id":65,"category":"Python","question":"What is the output of: print(bool(0))?","options":["True","False","0","Error"],"correct":1},
+  {"id":66,"category":"Python","question":"What does the 'range(5)' function return values from?","options":["1 to 5","0 to 4","0 to 5","1 to 4"],"correct":1},
+  {"id":67,"category":"Python","question":"What is a Python generator?","options":["A class with multiple methods","A function that yields values one at a time","A module for random numbers","A type of list comprehension"],"correct":1},
+  {"id":68,"category":"Python","question":"What is 'None' in Python?","options":["An empty string","A null/absence value","Zero","False"],"correct":1},
+  {"id":69,"category":"Python","question":"What is the output of: print(list(set([1,1,2,3,3])))?","options":["[1,1,2,3,3]","[1,2,3]","{1,2,3}","Error"],"correct":1},
+  {"id":70,"category":"Python","question":"Which method is used to add an element to a list?","options":["add()","insert()","append()","push()"],"correct":2},
+  {"id":71,"category":"Python","question":"What is 'duck typing' in Python?","options":["A testing methodology","Type is inferred by behavior, not explicit type declaration","A type annotation system","A debugging technique"],"correct":1},
+  {"id":72,"category":"Python","question":"What is the output of: print(10 // 3)?","options":["3.33","3","4","Error"],"correct":1},
+  {"id":73,"category":"Python","question":"What is the output of: print([x**2 for x in range(4)])?","options":["[1,4,9,16]","[0,1,4,9]","[0,1,2,3]","[1,2,3,4]"],"correct":1},
+  {"id":74,"category":"Python","question":"Which Python library is used for data manipulation and analysis?","options":["NumPy","Matplotlib","Pandas","SciPy"],"correct":2},
+  {"id":75,"category":"Python","question":"What does '*args' in a Python function definition allow?","options":["A required argument","Passing a variable number of positional arguments","A keyword argument","A default argument"],"correct":1},
+  {"id":76,"category":"JavaScript","question":"What does 'typeof null' return in JavaScript?","options":["'null'","'object'","'undefined'","'boolean'"],"correct":1},
+  {"id":77,"category":"JavaScript","question":"Which keyword declares a block-scoped variable in JavaScript?","options":["var","let","const","Both let and const"],"correct":3},
+  {"id":78,"category":"JavaScript","question":"What is the output of: console.log(0.1 + 0.2 === 0.3)?","options":["true","false","undefined","Error"],"correct":1},
+  {"id":79,"category":"JavaScript","question":"What is a closure in JavaScript?","options":["A loop that closes itself","A function that retains access to its outer scope variables","A method to close browser windows","A type of promise"],"correct":1},
+  {"id":80,"category":"JavaScript","question":"What does 'async/await' do in JavaScript?","options":["Adds delays to code","Simplifies working with Promises and asynchronous code","Blocks the main thread","Creates synchronous code"],"correct":1},
+  {"id":81,"category":"JavaScript","question":"What is the event loop in JavaScript?","options":["A for loop for DOM events","A mechanism that allows JavaScript to perform non-blocking operations","A method to handle errors","A CSS animation loop"],"correct":1},
+  {"id":82,"category":"JavaScript","question":"What does '===' mean in JavaScript?","options":["Assignment","Loose equality","Strict equality (value and type)","Not equal"],"correct":2},
+  {"id":83,"category":"JavaScript","question":"Which array method creates a new array with elements that pass a test?","options":["map()","forEach()","filter()","reduce()"],"correct":2},
+  {"id":84,"category":"JavaScript","question":"What is the DOM?","options":["Data Object Model","Document Object Model","Dynamic Object Management","Display Output Model"],"correct":1},
+  {"id":85,"category":"JavaScript","question":"What does 'JSON.stringify()' do?","options":["Parses a JSON string","Converts a JavaScript object to a JSON string","Validates JSON data","Creates a JSON file"],"correct":1},
+  {"id":86,"category":"JavaScript","question":"What is 'hoisting' in JavaScript?","options":["Moving elements to top of webpage","Variable and function declarations being moved to the top of their scope","A CSS layout technique","Async function execution"],"correct":1},
+  {"id":87,"category":"JavaScript","question":"Which of the following is NOT a JavaScript data type?","options":["Symbol","BigInt","Float","Boolean"],"correct":2},
+  {"id":88,"category":"JavaScript","question":"What is a Promise in JavaScript?","options":["A guarantee of code correctness","An object representing the eventual completion or failure of an async operation","A type of loop","A module system"],"correct":1},
+  {"id":89,"category":"JavaScript","question":"What does 'Array.prototype.map()' return?","options":["The original array modified","A new array with results of calling a function on every element","undefined","A single value"],"correct":1},
+  {"id":90,"category":"JavaScript","question":"What is the output of: console.log(typeof undefined)?","options":["'null'","'object'","'undefined'","'string'"],"correct":2},
+  {"id":91,"category":"JavaScript","question":"What is 'this' in JavaScript?","options":["Always refers to the global object","Refers to the object that is calling the function","Always refers to the function itself","A reserved keyword with no value"],"correct":1},
+  {"id":92,"category":"JavaScript","question":"Which method is used to add an element to the end of an array?","options":["push()","append()","add()","insert()"],"correct":0},
+  {"id":93,"category":"JavaScript","question":"What is an IIFE in JavaScript?","options":["Immediately Invoked Function Expression","Internal Interface Function Element","Indexed Iteration For Each","Inline If-Else Expression"],"correct":0},
+  {"id":94,"category":"JavaScript","question":"What does the spread operator (...) do in JavaScript?","options":["Multiplies array elements","Expands an iterable into individual elements","Creates a new function","Merges two classes"],"correct":1},
+  {"id":95,"category":"JavaScript","question":"Which method converts a string to an integer in JavaScript?","options":["toInt()","Number()","parseInt()","stringToInt()"],"correct":2},
+  {"id":96,"category":"JavaScript","question":"What is 'localStorage' in JavaScript?","options":["A server-side storage mechanism","A browser key-value storage that persists after the session ends","Temporary session storage","A database API"],"correct":1},
+  {"id":97,"category":"JavaScript","question":"What does 'debouncing' mean in JavaScript?","options":["Removing bugs from code","Delaying function execution until after a wait period following the last call","A memory management technique","A type of event listener"],"correct":1},
+  {"id":98,"category":"JavaScript","question":"What is 'event bubbling' in JavaScript?","options":["Creating animated bubbles","When an event propagates from child to parent elements","A networking protocol","A WebSocket feature"],"correct":1},
+  {"id":99,"category":"JavaScript","question":"What does 'Object.freeze()' do in JavaScript?","options":["Pauses JavaScript execution","Prevents modification of an object's properties","Converts object to string","Clones an object"],"correct":1},
+  {"id":100,"category":"JavaScript","question":"What is 'prototype' in JavaScript?","options":["A design mockup","An object that every JavaScript object inherits properties and methods from","A type annotation","A testing tool"],"correct":1}
+];
+
+async function loadQuestions() {
+  QUESTIONS = QUESTIONS_DATA;
+  filteredQuestions = [...QUESTIONS];
+  updateCatCounts();
+}
+
+function updateCatCounts() {
+  ['AI','ML','Python','JavaScript'].forEach(cat => {
+    const cnt = QUESTIONS.filter(q => q.category === cat).length;
+    const el = document.getElementById('cnt-' + cat);
+    if(el) el.textContent = cnt;
+  });
+}
+
+// ===================================================================
+// PAGE ROUTING
+// ===================================================================
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+}
+window.showLanding = () => showPage('page-landing');
+window.showAdmin = () => showPage('page-admin');
+
+// ===================================================================
+// REGISTRATION & EXAM START
+// ===================================================================
+window.startExam = async function() {
+  const name = document.getElementById('inp-name').value.trim();
+  const email = document.getElementById('inp-email').value.trim();
+  const sid = document.getElementById('inp-sid').value.trim();
+  const batch = document.getElementById('inp-batch').value.trim();
+
+  // Validation
+  let valid = true;
+  [['inp-name', name], ['inp-email', email], ['inp-sid', sid], ['inp-batch', batch]].forEach(([id, val]) => {
+    const el = document.getElementById(id);
+    if(!val) { el.classList.add('error'); valid = false; }
+    else el.classList.remove('error');
+  });
+  if(!valid) { showToast('Please fill in all fields', 'error'); return; }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    document.getElementById('inp-email').classList.add('error');
+    showToast('Please enter a valid email', 'error'); return;
+  }
+
+  studentInfo = { name, email, sid, batch };
+  await loadQuestions();
+  initExam();
+};
+
+function initExam() {
+  document.getElementById('header-name').textContent = studentInfo.name;
+  answers = {};
+  currentQ = 0;
+  activeFilter = 'ALL';
+  filteredQuestions = [...QUESTIONS];
+  examStartTime = Date.now();
+
+  buildNavGrid();
+  renderCurrentQuestion();
+  startTimer();
+  showPage('page-quiz');
+  updateProgress();
+}
+
+// ===================================================================
+// TIMER
+// ===================================================================
+function startTimer() {
+  timeLeft = 90 * 60;
+  updateTimerDisplay();
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    updateTimerDisplay();
+    if(timeLeft <= 300) {
+      document.getElementById('timer-display').classList.add('warning');
+    }
+    if(timeLeft <= 0) {
+      clearInterval(timerInterval);
+      showToast('⏰ Time is up! Auto-submitting...', 'error');
+      setTimeout(submitExam, 2000);
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+  const s = (timeLeft % 60).toString().padStart(2, '0');
+  document.getElementById('timer-text').textContent = `${m}:${s}`;
+}
+
+// ===================================================================
+// NAV GRID
+// ===================================================================
+function buildNavGrid() {
+  const grid = document.getElementById('nav-grid');
+  grid.innerHTML = '';
+  QUESTIONS.forEach((q, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'nav-btn';
+    btn.textContent = i + 1;
+    btn.id = `nav-${i}`;
+    btn.title = `Q${i+1}: ${q.category}`;
+    btn.onclick = () => goToQuestion(i);
+    grid.appendChild(btn);
+  });
+  updateNavGrid();
+}
+
+function updateNavGrid() {
+  QUESTIONS.forEach((_, i) => {
+    const btn = document.getElementById(`nav-${i}`);
+    if(!btn) return;
+    btn.className = 'nav-btn';
+    if(answers[i] !== undefined) btn.classList.add('answered');
+    if(i === currentQ) btn.classList.add('current');
+  });
+}
+
+// ===================================================================
+// QUESTION RENDERING
+// ===================================================================
+function renderCurrentQuestion() {
+  const container = document.getElementById('questions-container');
+  const q = filteredQuestions[currentQ];
+  if(!q) return;
+
+  const globalIdx = QUESTIONS.indexOf(q);
+  const letters = ['A','B','C','D'];
+
+  container.innerHTML = `
+    <div class="q-card">
+      <div class="q-meta">
+        <span class="q-num">Q${currentQ + 1} of ${filteredQuestions.length}</span>
+        <span class="q-cat q-cat-${q.category}">${q.category}</span>
+      </div>
+      <div class="q-text">${q.question}</div>
+      <div class="options">
+        ${q.options.map((opt, oi) => `
+          <div class="option ${answers[globalIdx] === oi ? 'selected' : ''}"
+               onclick="selectOption(${globalIdx}, ${oi})">
+            <span class="option-letter">${letters[oi]}</span>
+            <span class="option-text">${opt}</span>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+
+  // Update nav buttons
+  document.getElementById('btn-prev').disabled = currentQ === 0;
+  document.getElementById('btn-next').disabled = currentQ === filteredQuestions.length - 1;
+
+  updateNavGrid();
+  updateAnsweredCount();
+  updateProgress();
+
+  // Scroll to top of question area
+  document.getElementById('q-area').scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+window.selectOption = function(globalIdx, optIdx) {
+  answers[globalIdx] = optIdx;
+  renderCurrentQuestion();
+  showToast(`Answer saved ✓`, 'success', 1200);
+};
+
+window.navQuestion = function(dir) {
+  currentQ = Math.max(0, Math.min(filteredQuestions.length - 1, currentQ + dir));
+  renderCurrentQuestion();
+};
+
+window.goToQuestion = function(idx) {
+  currentQ = idx;
+  // If filter is active, find in filtered list
+  if(activeFilter !== 'ALL') {
+    const fIdx = filteredQuestions.indexOf(QUESTIONS[idx]);
+    if(fIdx >= 0) { currentQ = fIdx; }
+    else { filterCat('ALL'); currentQ = idx; }
+  }
+  renderCurrentQuestion();
+};
+
+function updateAnsweredCount() {
+  const total = Object.keys(answers).length;
+  const shown = filteredQuestions.filter(q => answers[QUESTIONS.indexOf(q)] !== undefined).length;
+  document.getElementById('answered-count').textContent = `${shown} / ${filteredQuestions.length} answered`;
+  document.getElementById('footer-answered').textContent = `${total} / ${QUESTIONS.length}`;
+}
+
+function updateProgress() {
+  const pct = (Object.keys(answers).length / QUESTIONS.length) * 100;
+  document.getElementById('progress-fill').style.width = pct + '%';
+}
+
+// ===================================================================
+// CATEGORY FILTER
+// ===================================================================
+window.filterCat = function(cat) {
+  activeFilter = cat;
+  filteredQuestions = cat === 'ALL' ? [...QUESTIONS] : QUESTIONS.filter(q => q.category === cat);
+  currentQ = 0;
+
+  // Update chips
+  document.querySelectorAll('.cat-chip').forEach(c => {
+    c.className = 'cat-chip';
+  });
+  if(cat === 'ALL') {
+    document.getElementById('chip-all').style.cssText = 'background:rgba(108,99,255,0.1);border-color:rgba(108,99,255,0.3);color:var(--accent)';
+  } else {
+    document.getElementById('chip-all').style.cssText = '';
+    const chip = document.getElementById('chip-' + cat);
+    if(chip) chip.className = `cat-chip active-${cat}`;
+  }
+
+  document.getElementById('filter-label').textContent =
+    cat === 'ALL' ? 'All 100 Questions' : `${filteredQuestions.length} ${cat} Questions`;
+
+  renderCurrentQuestion();
+};
+
+// ===================================================================
+// SUBMIT
+// ===================================================================
+window.confirmSubmit = function() {
+  const answered = Object.keys(answers).length;
+  document.getElementById('modal-answered').textContent = answered;
+  document.getElementById('confirm-msg').innerHTML =
+    `You have answered <strong>${answered}</strong> out of <strong>100</strong> questions. Are you sure you want to submit?`;
+  document.getElementById('confirm-modal').classList.remove('hidden');
+};
+
+window.closeModal = function() {
+  document.getElementById('confirm-modal').classList.add('hidden');
+};
+
+window.submitExam = async function() {
+  closeModal();
+  clearInterval(timerInterval);
+
+  const timeTaken = examStartTime ? Math.floor((Date.now() - examStartTime) / 1000) : 0;
+  const timeTakenStr = formatTime(90*60 - timeLeft);
+
+  // Calculate score
+  let correct = 0;
+  const catStats = { AI: {correct:0, total:0}, ML: {correct:0, total:0}, Python: {correct:0, total:0}, JavaScript: {correct:0, total:0} };
+
+  QUESTIONS.forEach((q, i) => {
+    catStats[q.category].total++;
+    if(answers[i] === q.correct) {
+      correct++;
+      catStats[q.category].correct++;
+    }
+  });
+
+  const score = correct;
+  const percentage = Math.round((correct / QUESTIONS.length) * 100);
+
+  // Show results page
+  showPage('page-results');
+  renderResults(score, percentage, correct, timeTakenStr, catStats);
+
+  // Save to Firebase
+  saveToFirebase(score, percentage, catStats, timeTakenStr);
+};
+
+function formatTime(seconds) {
+  const m = Math.floor(seconds / 60);
+  const s = seconds % 60;
+  return `${m}m ${s}s`;
+}
+
+// ===================================================================
+// RESULTS RENDERING
+// ===================================================================
+function renderResults(score, pct, correct, timeTaken, catStats) {
+  document.getElementById('res-correct').textContent = correct;
+  document.getElementById('res-wrong').textContent = 100 - correct;
+  document.getElementById('res-score').textContent = `${score}/100`;
+  document.getElementById('res-time').textContent = timeTaken;
+  document.getElementById('ring-pct').textContent = pct + '%';
+
+  // Animate ring
+  setTimeout(() => {
+    const circumference = 427.3;
+    const offset = circumference - (pct / 100) * circumference;
+    document.getElementById('score-circle').style.strokeDashoffset = offset;
+    document.getElementById('score-circle').style.transition = 'stroke-dashoffset 1.2s cubic-bezier(0.4,0,0.2,1)';
+  }, 100);
+
+  // Grade
+  let grade, gradeClass, icon, title;
+  if(pct >= 85) { grade = 'A'; gradeClass = 'grade-A'; icon = '🏆'; title = 'Excellent Work!'; }
+  else if(pct >= 70) { grade = 'B'; gradeClass = 'grade-B'; icon = '🎯'; title = 'Well Done!'; }
+  else if(pct >= 50) { grade = 'C'; gradeClass = 'grade-C'; icon = '📚'; title = 'Keep Practicing!'; }
+  else { grade = 'F'; gradeClass = 'grade-F'; icon = '💪'; title = 'Keep Learning!'; }
+
+  document.getElementById('result-icon').textContent = icon;
+  document.getElementById('result-title').textContent = title;
+  document.getElementById('grade-badge-wrap').innerHTML = `<span class="grade-badge ${gradeClass}">Grade ${grade} — ${pct}%</span>`;
+
+  // Category breakdown
+  const catColors = { AI: 'var(--ai)', ML: 'var(--ml)', Python: 'var(--py)', JavaScript: 'var(--js)' };
+  const catLabels = { AI: '🤖 AI', ML: '📊 ML', Python: '🐍 Python', JavaScript: '⚡ JS' };
+  const rows = document.getElementById('cat-breakdown-rows');
+  rows.innerHTML = Object.entries(catStats).map(([cat, stat]) => {
+    const catPct = Math.round((stat.correct / stat.total) * 100);
+    return `
+      <div class="cat-row">
+        <span class="cat-row-label" style="color:${catColors[cat]}">${catLabels[cat]}</span>
+        <div class="cat-row-bar"><div class="cat-row-fill" style="width:${catPct}%;background:${catColors[cat]};transition:width 1s ease 0.3s"></div></div>
+        <span class="cat-row-score">${stat.correct}/${stat.total}</span>
+      </div>
+    `;
+  }).join('');
+}
+
+// ===================================================================
+// FIREBASE SAVE
+// ===================================================================
+async function saveToFirebase(score, percentage, catStats, timeTaken) {
+  const notice = document.getElementById('save-notice');
+
+  if(!window._firebaseReady || !window._db) {
+    notice.className = 'save-notice error';
+    notice.textContent = '⚠️ Firebase not configured. Results not saved to cloud. See README for setup instructions.';
+    return;
+  }
+
+  try {
+    const submittedAnswers = {};
+    QUESTIONS.forEach((q, i) => {
+      submittedAnswers[`q${i+1}`] = answers[i] !== undefined ? answers[i] : null;
+    });
+
+    await window._addDoc(window._collection(window._db, 'quiz_results'), {
+      name: studentInfo.name,
+      email: studentInfo.email,
+      studentId: studentInfo.sid,
+      batchCode: studentInfo.batch,
+      score,
+      percentage,
+      totalQuestions: 100,
+      categoryBreakdown: catStats,
+      timeTaken,
+      submittedAnswers,
+      submittedAt: window._serverTimestamp()
+    });
+
+    notice.className = 'save-notice success';
+    notice.textContent = '✅ Results saved successfully to Firebase database!';
+    showToast('Results saved to database ✓', 'success');
+  } catch(e) {
+    console.error('Firebase save error:', e);
+    notice.className = 'save-notice error';
+    notice.textContent = '❌ Failed to save results. Check Firebase configuration.';
+    showToast('Database save failed', 'error');
+  }
+}
+
+// ===================================================================
+// ADMIN PANEL
+// ===================================================================
+window.adminLogin = function() {
+  const user = document.getElementById('admin-user').value.trim();
+  const pass = document.getElementById('admin-pass').value.trim();
+
+  if(user === 'admin' && pass === 'admin123') {
+    document.getElementById('admin-login').classList.add('hidden');
+    document.getElementById('admin-dashboard').classList.remove('hidden');
+    loadAdminData();
+  } else {
+    showToast('Invalid credentials', 'error');
+    document.getElementById('admin-pass').value = '';
+  }
+};
+
+window.adminLogout = function() {
+  document.getElementById('admin-login').classList.remove('hidden');
+  document.getElementById('admin-dashboard').classList.add('hidden');
+  document.getElementById('admin-user').value = '';
+  document.getElementById('admin-pass').value = '';
+};
+
+window.loadAdminData = async function() {
+  const tbody = document.getElementById('admin-table-body');
+  tbody.innerHTML = '<tr class="loading-row"><td colspan="8"><span class="spinner"></span>Loading results...</td></tr>';
+  document.getElementById('result-count').textContent = 'Loading...';
+
+  if(!window._firebaseReady || !window._db) {
+    tbody.innerHTML = `<tr class="loading-row"><td colspan="8" style="color:var(--accent2)">
+      ⚠️ Firebase not configured. Please set up Firebase to see results.<br>
+      <small style="color:var(--muted)">Edit index.html and replace the Firebase config with your project credentials.</small>
+    </td></tr>`;
+    return;
+  }
+
+  try {
+    const q = window._query(
+      window._collection(window._db, 'quiz_results'),
+      window._orderBy('score', 'desc')
+    );
+    const snap = await window._getDocs(q);
+    const results = [];
+    snap.forEach(doc => results.push({ id: doc.id, ...doc.data() }));
+
+    document.getElementById('result-count').textContent = `${results.length} submissions`;
+    updateAdminStats(results);
+    renderAdminTable(results);
+  } catch(e) {
+    console.error(e);
+    tbody.innerHTML = `<tr class="loading-row"><td colspan="8" style="color:var(--accent2)">Failed to load: ${e.message}</td></tr>`;
+  }
+};
+
+function updateAdminStats(results) {
+  const total = results.length;
+  const avg = total ? Math.round(results.reduce((s,r) => s + r.score, 0) / total) : 0;
+  const top = total ? results[0].score : 0;
+  const passed = results.filter(r => r.percentage >= 50).length;
+  const passRate = total ? Math.round((passed / total) * 100) : 0;
+
+  document.getElementById('stat-total').textContent = total;
+  document.getElementById('stat-avg').textContent = avg + '/100';
+  document.getElementById('stat-top').textContent = top + '/100';
+  document.getElementById('stat-pass').textContent = passRate + '%';
+}
+
+function renderAdminTable(results) {
+  const tbody = document.getElementById('admin-table-body');
+  if(!results.length) {
+    tbody.innerHTML = '<tr class="loading-row"><td colspan="8" style="color:var(--muted)">No submissions yet.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = results.map((r, i) => {
+    const rankClass = i === 0 ? 'rank-1' : i === 1 ? 'rank-2' : i === 2 ? 'rank-3' : 'rank';
+    const rankIcon = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `#${i+1}`;
+    const date = r.submittedAt?.toDate ? r.submittedAt.toDate().toLocaleDateString('en-US', {
+      month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
+    }) : '—';
+    const pctColor = r.percentage >= 80 ? 'var(--py)' : r.percentage >= 50 ? 'var(--js)' : 'var(--accent2)';
+
+    return `
+      <tr>
+        <td><span class="${rankClass}">${rankIcon}</span></td>
+        <td><strong>${escHtml(r.name)}</strong></td>
+        <td style="color:var(--muted);font-size:13px">${escHtml(r.email)}</td>
+        <td><span style="font-family:'DM Mono',monospace;font-size:13px">${escHtml(r.studentId)}</span></td>
+        <td><span class="batch-pill">${escHtml(r.batchCode)}</span></td>
+        <td class="score-cell">${r.score}/100</td>
+        <td>
+          <span style="color:${pctColor};font-family:'DM Mono',monospace;font-weight:600">${r.percentage}%</span>
+          <div class="pct-bar"><div class="pct-fill" style="width:${r.percentage}%"></div></div>
+        </td>
+        <td style="color:var(--muted);font-size:12px">${date}</td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function escHtml(str) {
+  return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+// ===================================================================
+// TOAST
+// ===================================================================
+let toastTimeout;
+function showToast(msg, type = 'success', duration = 2500) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.className = `toast ${type} show`;
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => toast.classList.remove('show'), duration);
+}
+window.showToast = showToast;
+
+// ===================================================================
+// ADMIN INPUT ENTER KEY
+// ===================================================================
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('admin-pass').addEventListener('keydown', e => {
+    if(e.key === 'Enter') adminLogin();
+  });
+  document.getElementById('inp-batch').addEventListener('keydown', e => {
+    if(e.key === 'Enter') startExam();
+  });
+});
+
+// Check URL hash for admin
+if(window.location.hash === '#admin') showAdmin();
+</script>
+</body>
+</html>
